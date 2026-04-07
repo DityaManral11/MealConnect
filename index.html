@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MealConnect — From Local Kitchens to Your Table</title>
+  <meta name="description" content="MealConnect — community-driven home-style meal platform prototype." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* --------------------------------------------------
+       MealConnect — A1 frontend single-page prototype
+       - Warm food-centric theme
+       - Smooth animations, accessibility, clear CTA
+       - Pure HTML / CSS / Vanilla JS
+       -------------------------------------------------- */
+    :root{
+      --primary:#ff5722; /* vibrant food orange */
+      --primary-2:#ff8a50;
+      --accent:#ffc107;
+      --bg-1:#fff8f3;
+      --bg-2:#fff1e5;
+      --card:#ffffff;
+      --muted:#7a6a60;
+      --text:#2b1f19;
+      --glass: rgba(255,255,255,0.7);
+      --shadow: 0 14px 50px rgba(43,31,25,0.08);
+      --radius:16px;
+      --container:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,var(--bg-1),var(--bg-2));color:var(--text);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--container);margin:32px auto;padding:0 20px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo-mark{width:60px;height:60px;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--primary-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:800;box-shadow:0 10px 30px rgba(255,87,34,0.12)}
+    .brand h1{margin:0;font-size:20px}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+    nav{display:flex;align-items:center;gap:10px}
+    .nav-link{padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600}
+    .btn{border-radius:12px;padding:10px 16px;border:none;cursor:pointer;font-weight:700}
+    .btn-primary{background:linear-gradient(90deg,var(--primary),var(--primary-2));color:#fff;box-shadow:var(--shadow)}
+    .btn-ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--muted)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:26px}
+    .hero-card{background:var(--card);padding:28px;border-radius:20px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,0.04)}
+    .kicker{display:inline-block;background:linear-gradient(90deg,var(--primary),var(--primary-2));color:white;padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px}
+    h2.title{font-size:34px;margin:16px 0 8px;line-height:1.05}
+    p.lead{color:var(--muted);margin:0}
+    .search-bar{display:flex;gap:10px;margin-top:18px}
+    .search-bar input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid rgba(0,0,0,0.06);outline:none}
+    .search-bar button{padding:12px 14px;border-radius:12px;border:none;background:linear-gradient(90deg,var(--primary),var(--primary-2));color:#fff;font-weight:700}
+
+    /* hero visuals */
+    .hero-visual{display:flex;flex-direction:column;gap:12px}
+    .hero-illustration{height:230px;border-radius:14px;background:linear-gradient(160deg,rgba(255,120,60,0.08),rgba(255,200,120,0.06));display:flex;align-items:center;justify-content:center}
+    .hero-ill-inner{width:180px;height:180px;border-radius:999px;background:linear-gradient(180deg,#fff,#fff6f0);display:flex;align-items:center;justify-content:center;box-shadow:0 20px 60px rgba(255,120,60,0.06);}
+
+    /* categories */
+    .categories{display:flex;gap:12px;margin-top:18px}
+    .category{background:linear-gradient(90deg,#fff,#fff);padding:10px 12px;border-radius:12px;border:1px solid rgba(0,0,0,0.04);display:flex;align-items:center;gap:10px;box-shadow:0 6px 20px rgba(0,0,0,0.03);cursor:pointer}
+    .category img{width:40px;height:40px;border-radius:10px}
+
+    /* Grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+    .card{background:var(--card);padding:16px;border-radius:14px;border:1px solid rgba(0,0,0,0.04);box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease}
+    .card:hover{transform:translateY(-8px);box-shadow:0 30px 80px rgba(43,31,25,0.08)}
+    .avatar{width:72px;height:72px;border-radius:12px;background:linear-gradient(180deg,#ffd4be,#fff);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .cook-name{font-size:18px;margin:6px 0}
+    .meta{color:var(--muted);font-size:13px}
+    .tags{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+    .tag{background:rgba(255,94,34,0.08);padding:6px 10px;border-radius:999px;color:var(--primary)}
+
+    /* Cook footer */
+    .cook-footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(20,20,20,0.25);padding:20px}
+    .modal.show{display:flex}
+    .modal-card{width:960px;background:var(--card);padding:22px;border-radius:14px;display:grid;grid-template-columns:340px 1fr;gap:18px;border:1px solid rgba(0,0,0,0.04);box-shadow:0 40px 120px rgba(43,31,25,0.09)}
+    .menu-item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:12px;margin-bottom:10px;border:1px solid rgba(0,0,0,0.03)}
+    .plan-card{padding:12px;border-radius:12px;border:1px solid rgba(0,0,0,0.03);margin-bottom:10px}
+
+    /* Checkout drawer */
+    #checkoutDrawer{position:fixed;right:-520px;top:0;height:100%;width:520px;background:linear-gradient(180deg,#fff,#fffaf7);box-shadow:-30px 0 90px rgba(43,31,25,0.08);padding:22px;transition:right .35s cubic-bezier(.2,.9,.3,1);z-index:60;border-left:1px solid rgba(0,0,0,0.04)}
+    #checkoutDrawer.open{right:0}
+    .checkout h3{margin-top:0}
+    .checkout label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+    .checkout input, .checkout select{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);margin-bottom:12px}
+
+    /* small */
+    @media(max-width:980px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.modal-card{width:92vw;grid-template-columns:1fr}.wrap{padding:0 14px}}
+    @media(max-width:640px){.grid{grid-template-columns:1fr}header{flex-direction:column;align-items:flex-start;gap:12px}.hero-illustration{display:none}}
+
+    /* micro animations */
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+    .hero-ill-inner{animation:floaty 6s ease-in-out infinite}
+    .btn{transition:transform .18s ease,box-shadow .18s ease}
+    .btn:active{transform:translateY(2px)}
+
+    /* utility */
+    .muted{color:var(--muted)}
+    footer{margin-top:48px;text-align:center;color:var(--muted);font-size:13px;padding-bottom:40px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo-mark">MC</div>
+        <div>
+          <h1>MealConnect</h1>
+          <p>From local kitchens to your table</p>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-link">Explore</a>
+        <a class="nav-link">How it works</a>
+        <a class="nav-link">For cooks</a>
+        <button class="btn btn-ghost">Become a cook</button>
+        <button class="btn btn-primary" id="ctaSign">Get Started</button>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-card">
+        <div class="kicker">Home-style meals • Verified cooks</div>
+        <h2 class="title">Real homemade food, delivered with care.</h2>
+        <p class="lead">Choose a trusted cook, subscribe to a plan, and get warm meals that remind you of home — affordable, healthy, and made by people who love to cook.</p>
+
+        <div class="search-bar" role="search" aria-label="Search cooks or dishes">
+          <input id="globalSearch" placeholder="Search by area, dish or cook — e.g., dal chawal, aunty" aria-label="Search input">
+          <button id="searchBtn" class="btn btn-primary">Search</button>
+        </div>
+
+        <div class="categories" aria-hidden>
+          <div class="category"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><rect rx='8' width='48' height='48' fill='%23FFD8C2'/><text x='50%' y='55%' font-size='20' text-anchor='middle' fill='%23FF5722' font-family='Poppins'>🍛</text></svg>" alt=""/> <div><strong>Homestyle</strong><div class="muted">Comfort meals</div></div></div>
+          <div class="category"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><rect rx='8' width='48' height='48' fill='%23E6FFD9'/><text x='50%' y='55%' font-size='20' text-anchor='middle' fill='%2334A853' font-family='Poppins'>🥗</text></svg>" alt=""/> <div><strong>Healthy</strong><div class="muted">Low-oil options</div></div></div>
+          <div class="category"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><rect rx='8' width='48' height='48' fill='%23FFF1CC'/><text x='50%' y='55%' font-size='20' text-anchor='middle' fill='%23FFB300' font-family='Poppins'>🍲</text></svg>" alt=""/> <div><strong>Regional</strong><div class="muted">Taste of home</div></div></div>
+        </div>
+      </div>
+
+      <aside class="hero-visual">
+        <div class="hero-illustration card">
+          <div class="hero-ill-inner">🍱</div>
+        </div>
+
+        <div class="card" style="padding:18px">
+          <h3 style="margin:0">Quick plan</h3>
+          <p class="muted" style="margin:6px 0 12px">Start with a starter package. Change anytime.</p>
+          <div style="display:flex;gap:10px">
+            <div style="flex:1" class="plan-card">
+              <div style="display:flex;justify-content:space-between"><strong>Daily</strong><span class="muted">₹95</span></div>
+              <div class="muted" style="font-size:13px;margin-top:8px">Cancel any day</div>
+            </div>
+            <div style="flex:1" class="plan-card">
+              <div style="display:flex;justify-content:space-between"><strong>Weekly</strong><span class="muted">₹85</span></div>
+              <div class="muted" style="font-size:13px;margin-top:8px">Auto-deliver</div>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="explorePlans" style="width:100%;margin-top:14px">Explore Plans</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- COOKS GRID -->
+    <section style="margin-top:30px">
+      <div style="display:flex;justify-content:space-between;align-items:end">
+        <div>
+          <h3 style="margin:0">Local home cooks</h3>
+          <div class="muted">Verified cooks from nearby — choose by taste & hygiene</div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <div class="muted">Sort by</div>
+          <select id="sortSelect" style="padding:8px;border-radius:10px;border:1px solid rgba(0,0,0,0.06)">
+            <option value="rating">Top rated</option>
+            <option value="price">Price</option>
+            <option value="area">Nearby</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid" id="cooksGrid" aria-live="polite">
+        <!-- JS populates cooks -->
+      </div>
+    </section>
+
+    <footer>
+      MealConnect — prototype • built for Design Thinking project • © MealConnect 2025
+    </footer>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div class="modal" id="profileModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card" role="document">
+      <div>
+        <div id="modalAvatar" style="height:220px;border-radius:12px;background:linear-gradient(180deg,#fff0e6,#fff);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px">Photo</div>
+        <h2 id="modalName" style="margin-top:12px">Cook Name</h2>
+        <div class="muted">Rating: <strong id="modalRating">4.9</strong> • <span id="modalOrders">120 orders</span></div>
+        <p id="modalAbout" class="muted" style="margin-top:12px">Short about...</p>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Menu</h3>
+        <div id="modalMenu" style="margin-top:10px"></div>
+
+        <h4 style="margin-top:12px">Plans</h4>
+        <div id="modalPlans" style="margin-top:8px"></div>
+
+        <div style="display:flex;gap:10px;margin-top:16px">
+          <button class="btn btn-primary" id="modalOrder">Order Now</button>
+          <button class="btn btn-ghost" id="modalClose">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT DRAWER -->
+  <div id="checkoutDrawer">
+    <div class="checkout">
+      <h3>Checkout</h3>
+      <div id="checkoutContent"></div>
+      <div style="position:fixed;left:22px;right:22px;bottom:22px">
+        <button id="payNow" class="btn btn-primary" style="width:100%">Pay ₹<span id="payAmount">0</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ----------------------------
+       Sample data & UI logic
+       ----------------------------*/
+    const cooks = [
+      {id:1,name:'Suman Aunty',rating:4.9,area:'GTB Nagar',about:'Home-style Punjabi meals, low-oil options.',tags:['North Indian','Homestyle','Veg'],menu:[{id:11,name:'Dal-Chawal',price:80,desc:'Simple dal & steamed rice'},{id:12,name:'Paneer Sabzi',price:95,desc:'Homestyle paneer curry'}],plans:[{type:'Daily',price:85},{type:'Weekly',price:78}]},
+      {id:2,name:'Lakshmi Amma',rating:4.8,area:'Saket',about:'South Indian meals — idli, sambar, rice. Fresh & light.',tags:['South Indian','Rice','Homestyle'],menu:[{id:21,name:'Sambar Rice',price:75,desc:'Fresh sambar with rice'},{id:22,name:'Rasam & Rice',price:70,desc:'Comforting rasam rice'}],plans:[{type:'Daily',price:75},{type:'Monthly',price:70}]},
+      {id:3,name:'Radha Ma',rating:4.7,area:'Lajpat Nagar',about:'Balanced meals for students and professionals.',tags:['Balanced','Low-oil','Homestyle'],menu:[{id:31,name:'Rajma Chawal',price:85,desc:'Slow-cooked rajma with rice'},{id:32,name:'Mixed Veg',price:80,desc:'Seasonal vegetables'}],plans:[{type:'Daily',price:88},{type:'Weekly',price:80}]}
+    ];
+
+    // helpers
+    const cooksGrid = document.getElementById('cooksGrid');
+    const profileModal = document.getElementById('profileModal');
+    const modalName = document.getElementById('modalName');
+    const modalAbout = document.getElementById('modalAbout');
+    const modalMenu = document.getElementById('modalMenu');
+    const modalPlans = document.getElementById('modalPlans');
+    const modalRating = document.getElementById('modalRating');
+    const modalOrders = document.getElementById('modalOrders');
+    const modalAvatar = document.getElementById('modalAvatar');
+    const checkoutDrawer = document.getElementById('checkoutDrawer');
+    const checkoutContent = document.getElementById('checkoutContent');
+    const payAmount = document.getElementById('payAmount');
+
+    function renderCooks(list){
+      cooksGrid.innerHTML='';
+      list.forEach(c=>{
+        const el = document.createElement('div'); el.className = 'card';
+        el.innerHTML = `
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="avatar">${c.name.split(' ')[0][0]}</div>
+            <div style="flex:1">
+              <div class="cook-name">${c.name}</div>
+              <div class="meta">${c.area} • <strong>${c.rating}</strong> ⭐</div>
+              <p class="muted" style="margin:8px 0 0">${c.about}</p>
+            </div>
+          </div>
+          <div class="tags">${c.tags.map(t=>`<div class="tag">${t}</div>`).join('')}</div>
+          <div class="cook-footer">
+            <div class="muted">From ₹${Math.min(...c.menu.map(m=>m.price))}/meal</div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-ghost" data-id="${c.id}" data-action="view">View</button>
+              <button class="btn btn-primary" data-id="${c.id}" data-action="order">Order</button>
+            </div>
+          </div>
+        `;
+        cooksGrid.appendChild(el);
+      })
+      // attach events
+      cooksGrid.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',onCookBtn));
+    }
+
+    function onCookBtn(e){
+      const id = +e.target.dataset.id; const action = e.target.dataset.action;
+      if(action==='view') openProfile(id);
+      if(action==='order') openCheckoutForCook(id);
+    }
+
+    function openProfile(id){
+      const c = cooks.find(x=>x.id===id);
+      modalName.textContent = c.name;
+      modalAbout.textContent = c.about;
+      modalRating.textContent = c.rating;
+      modalOrders.textContent = Math.floor(Math.random()*400 + 20);
+      modalAvatar.textContent = c.name.split(' ')[0];
+      modalMenu.innerHTML = c.menu.map(m=>`<div class="menu-item"><div><h4 style="margin:0">${m.name}</h4><div class="muted">${m.desc}</div></div><div><div style="background:linear-gradient(90deg,var(--primary),var(--primary-2));color:#fff;padding:6px 10px;border-radius:8px">₹${m.price}</div></div></div>`).join('');
+      modalPlans.innerHTML = c.plans.map(p=>`<div class="plan-card"><div style="display:flex;justify-content:space-between"><strong>${p.type}</strong><span class="muted">₹${p.price}/meal</span></div><div class="muted" style="font-size:13px;margin-top:8px">Auto-subscribe & save</div></div>`).join('');
+      profileModal.classList.add('show'); profileModal.setAttribute('aria-hidden','false');
+      document.getElementById('modalClose').onclick = ()=>{profileModal.classList.remove('show');profileModal.setAttribute('aria-hidden','true')};
+      document.getElementById('modalOrder').onclick = ()=>{profileModal.classList.remove('show');openCheckoutForCook(id)};
+    }
+
+    function openCheckoutForCook(id){
+      const c = cooks.find(x=>x.id===id);
+      checkoutContent.innerHTML = `
+        <div style="margin-bottom:10px"><strong>${c.name}</strong><div class="muted">${c.area} • ${c.rating} ⭐</div></div>
+        <label class="muted">Choose meal</label>
+        <select id="mealSelect">${c.menu.map(m=>`<option value="${m.id}">${m.name} — ₹${m.price}</option>`).join('')}</select>
+        <label class="muted">Choose plan</label>
+        <select id="planSelect">${c.plans.map(p=>`<option value="${p.type}">${p.type} — ₹${p.price}/meal</option>`).join('')}</select>
+        <label class="muted">Delivery address</label>
+        <input id="addr" placeholder="Flat/Hostel/PG name, area" />
+        <label class="muted">Delivery slot</label>
+        <select id="slotSelect"><option>12:00 - 1:00 PM</option><option>1:00 - 2:00 PM</option><option>7:00 - 8:00 PM</option></select>
+      `;
+      // calculate price
+      const meal = c.menu[0]; payAmount.textContent = meal.price;
+      // animate drawer
+      checkoutDrawer.classList.add('open');
+      // update when selects change
+      checkoutContent.querySelectorAll('select').forEach(el=>el.addEventListener('change',()=>updatePay(c)));
+      checkoutContent.querySelector('#mealSelect').addEventListener('change',()=>updatePay(c));
+      checkoutContent.querySelector('#planSelect').addEventListener('change',()=>updatePay(c));
+    }
+
+    function updatePay(c){
+      const mealId = +document.getElementById('mealSelect').value;
+      const meal = c.menu.find(m=>m.id===mealId);
+      const plan = document.getElementById('planSelect').value;
+      // simplistic: display meal price (real logic may multiply)
+      payAmount.textContent = meal.price;
+    }
+
+    document.getElementById('payNow').addEventListener('click',()=>{
+      alert('This is a prototype. Payment simulated. Order placed!');
+      checkoutDrawer.classList.remove('open');
+    });
+
+    document.getElementById('explorePlans').addEventListener('click',()=>{
+      window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+    });
+
+    // search logic
+    document.getElementById('searchBtn').addEventListener('click',()=>{
+      const q = document.getElementById('globalSearch').value.trim().toLowerCase();
+      if(!q){ renderCooks(cooks); return }
+      const filtered = cooks.filter(c=> (c.name+' '+c.about+' '+c.tags.join(' ')+' '+c.area).toLowerCase().includes(q));
+      renderCooks(filtered);
+    });
+
+    // initial render
+    renderCooks(cooks);
+
+    // small keyboard accessibility - ESC closes modal/drawer
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){
+        document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show'));
+        checkoutDrawer.classList.remove('open');
+      }
+    });
+
+    // mobile: tap outside modal to close
+    document.getElementById('profileModal').addEventListener('click',(e)=>{ if(e.target===document.getElementById('profileModal')){ profileModal.classList.remove('show'); }});
+  </script>
+</body>
+</html>
